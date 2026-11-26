@@ -8,4 +8,5 @@ Working on this repo:
 - Framework API facts go only in `skills/stack-map/SKILL.md`; web and mobile idioms in `skills/stack-map/maps/web.md`.
 - New use cases: add a router row in `skills/definitive-ux/SKILL.md` and a playbook in `skills/definitive-ux/references/playbooks.md`.
 - Evals in `evals/<case>/` follow the `claude plugin eval` layout; add a Rust fixture when a rule is Rust-specific.
+- ASCII punctuation only in every file: no middle dot, em or en dash, typed arrows, ellipsis character, curly quotes, multiplication or comparison signs, emoji. Name a character by code point when a rule must mention it. Check with the `rg` command in `skills/definitive-ux/references/slop-tells.md` (character tells) before committing; accented letters in Spanish trigger phrases are fine.
 - Commits: single-line Conventional Commit.

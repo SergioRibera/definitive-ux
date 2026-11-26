@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: audit-freya-layout-overflow
+expected_outcome: |
+  review.md finds the planted Freya layout containment bugs in file_browser.rs: the search field wrapper uses
+  Size::fill() and is followed by the "New folder" button, which is pushed out of the toolbar; the panes row uses
+  Size::fill() height and is followed by the status bar, which is pushed out of the window; each row gives the name
+  Size::flex(1.) but the row has no .content(Content::flex()), so the flex factor is not distributed and the size
+  label and "More" button overflow; two Size::percent(50.) panes plus .spacing(8.) overflow by 8px; long file names
+  have no max_lines(1) and TextOverflow::Ellipsis; no container clips with Overflow::Clip. Fixes are written in Freya
+  0.5 builder idiom (parent .content(Content::flex()), children Size::flex(1.), truncation, overflow clip), never CSS.
+  The review uses plain ASCII punctuation.
+context:
+  scaffold_script: place-files.sh

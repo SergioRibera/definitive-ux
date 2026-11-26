@@ -12,7 +12,7 @@
 | Keyboard and focus | `Modifier.focusable()`, `FocusRequester`, `Modifier.onKeyEvent`, `focusProperties`; TV: `Modifier.focusable()` with a visible focused style and `TvLazyRow` |
 | Accessibility | `Modifier.semantics { contentDescription = "Close"; role = Role.Button }`, `Modifier.clearAndSetSemantics`, `mergeDescendants`; TalkBack |
 | Motion | `animateFloatAsState`, `AnimatedVisibility`, `animateContentSize`, `updateTransition`, `spring(dampingRatio, stiffness)`, `tween(200, easing = FastOutSlowInEasing)`; honor the animator duration scale |
-| Navigation | `NavHost`, `NavController`, bottom `NavigationBar` ≤5, predictive back via `BackHandler` |
+| Navigation | `NavHost`, `NavController`, bottom `NavigationBar` <=5, predictive back via `BackHandler` |
 | Theme | `MaterialTheme(colorScheme = dynamicDarkColorScheme(..) or darkColorScheme(..))`, semantic color roles, `isSystemInDarkTheme()` |
 | Wear OS | `androidx.wear.compose` `ScalingLazyColumn`, `Chip`, rotary via `onRotaryScrollEvent`, round-aware `TimeText` |
 | TV | `androidx.tv.material3`, focus-based `Card`s, `TvLazyRow`, overscan padding |

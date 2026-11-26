@@ -5,7 +5,7 @@ Check each dimension. Prefer concrete measurements over impressions. API names p
 ## 1. Visual hierarchy and layout
 - One clear focal point; obvious primary action. The eye knows where to go first.
 - Scan path follows importance (size, weight, color, position).
-- Related items grouped by proximity; unrelated separated. Gap between groups at least 2× gap within.
+- Related items grouped by proximity; unrelated separated. Gap between groups at least 2x gap within.
 - Everything aligns to shared edges. No near-but-not-quite alignments from mixed `padding` literals.
 - Whitespace used as structure, not leftover. Generous around focal elements.
 
@@ -35,10 +35,11 @@ Check each dimension. Prefer concrete measurements over impressions. API names p
 - No layout jumps, no per-frame relayout of large containers, no animation blocking input.
 
 ## 6. Component states
+- On a design file or prototype: each component shown in every state of its row in `definitive-ux/references/coverage.md`, each layer (menu, dropdown panel, modal) drawn open over its parent, each screen reachable by a drawn path.
 - Every interactive element has hover, focus, pressed and disabled states (status state in Freya, `WidgetVisuals` in egui, `.hover/.active/.focus_visible` in gpui).
 - Visible focus indicator never removed without replacement.
 - Loading, empty and error states designed, not only the happy path (`FutureState`, `QueryStateData`, `Result` branches).
-- Hit targets at least 24×24, ideally 40×40 on desktop and 44×44 for touch. Adequate spacing between them.
+- Hit targets at least 24x24, ideally 40x40 on desktop and 44x44 for touch. Adequate spacing between them.
 - Primary versus secondary buttons clearly differentiated.
 
 ## 7. Accessibility

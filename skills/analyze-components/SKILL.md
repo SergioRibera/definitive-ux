@@ -36,7 +36,7 @@ Collect for each: name, path and line, kind (stateful or stateless), props, stat
 | **Duplicate** | two components whose render bodies differ only by literals or a prop name (e.g. `PrimaryButton` and `AccentButton` with the same structure); or a local reimplementation of a `freya-components` / egui / project built-in | P1 if both are used, P2 otherwise |
 | **Naming drift** | mixed conventions (`Btn`, `Button`, `ButtonPrimary`, `primary_button`); a name that lies about what it renders; snake_case types or CamelCase fns | P3 |
 | **Hardcoded style** | a literal color, radius, font size or spacing beside an existing theme token (`get_theme()`, `Visuals`, `cx.theme()`) | P2, one row per token with every location |
-| **Missing states** | an interactive component with no hover, focus, pressed or disabled branch; a data component with no loading, empty or error branch | P1 for focus and disabled, P2 otherwise |
+| **Missing states** | an interactive component with no hover, focus, pressed or disabled branch; a data component with no loading, empty or error branch; anything that opens (dropdown, menu, combobox) with no open, highlighted-item or selected-item state; checked per component type against the minimums in `definitive-ux/references/coverage.md` | P1 for focus and disabled, P2 otherwise |
 | **Prop sprawl** | more than roughly 8 props or several booleans that are mutually exclusive and should be one enum | P3 |
 | **Leaky layout** | a component that sets its own outer margin or absolute position so callers cannot place it | P2 |
 | **Unkeyed lists** | dynamic lists rendering components without `.key(..)` (Freya) or `push_id` (egui) or stable `ElementId` (gpui) | P2 |

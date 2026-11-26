@@ -21,7 +21,7 @@ No markup, no component, no stylesheet is written until `design/direction.md` ex
 
 **Restraint is a direction, and the default one for product surfaces.** This is the sources' verdict, not a preference: the dated tells registry calls the warm-editorial concept look the newest generated style; the second-order reflex check catches the anti-reflex; Jakob's law names nav, forms, checkout and pricing as the places where convention wins; the purpose test rejects technique without purpose; the app-screen measurements put color on data, not chrome. A SaaS pricing page, a signup, a B2B landing, a docs home: the visitor wants to understand and decide, not to be impressed. There the right direction is convention (Jakob) plus two or three decided details: one quiet typeface pairing or the product's own, one accent carrying the single action, generous spacing, real content, a real product fragment as the only image. Expressive directions (a full-bleed photograph, a typographic poster, a catalogue, a timetable, a letter) belong to brand surfaces: portfolios, campaigns, restaurants, events, launches, where the design is the message. When the brief is a product, choose restraint unless the inventory gives a reason not to, and write that reason down.
 
-**Performance tells (banned on product surfaces, earned elsewhere only by the inventory).** These are how a model performs "having an idea": a page styled as the object it sells (invoice, ticket, receipt, passport); rubber stamps, rotated badges, tilted anything; sentence-fragment headlines with a full stop ("No small print."); one word of the headline in the accent color; em dashes or arrows as bullets; three typefaces; a characterful display grotesk at 0.9–1.0 leading over a quiet sans; warm off-white ground with a crimson or terracotta accent; a mono face for anything but code and numbers; a clever metaphor in every section heading; an interactive gadget the product does not have (an estimator, a calculator, a configurator) invented to make the page feel alive. A page that avoids the first-wave tells and lands on these has not escaped the generator; it has found its newest costume.
+**Performance tells (banned on product surfaces, earned elsewhere only by the inventory).** These are how a model performs "having an idea": a page styled as the object it sells (invoice, ticket, receipt, passport); rubber stamps, rotated badges, tilted anything; sentence-fragment headlines with a full stop ("No small print."); one word of the headline in the accent color; em dashes or arrows as bullets; three typefaces; a characterful display grotesk at 0.9-1.0 leading over a quiet sans; warm off-white ground with a crimson or terracotta accent; a mono face for anything but code and numbers; a clever metaphor in every section heading; an interactive gadget the product does not have (an estimator, a calculator, a configurator) invented to make the page feel alive. A page that avoids the first-wave tells and lands on these has not escaped the generator; it has found its newest costume.
 
 **Never invent product features.** Prices, limits, FAQ answers and copy may be plausible placeholders marked as such. New product capabilities (a usage estimator, a live demo, a chatbot) are product decisions; propose them in the notes, never build them unasked.
 
@@ -63,12 +63,12 @@ Render at three widths (mobile, tablet, desktop) and judge the screenshots, neve
 3. Cover the logo: could this belong to a competitor? Does the idea reach the pricing, the FAQ and the footer?
 4. Edges: count distinct left edges of text blocks; two or three reused on purpose, not six.
 5. Space and frame: related close, unrelated far; gaps between sections larger than any inside; no accidental holes; left and right margins equal; no section leaving half its width empty; no stretch of nothing taller than half a screen.
-6. Type: body-to-headline jump decisive (3× or more); five sizes at most; no orphan word; no paragraph over 75 characters or centered over three lines.
+6. Type: body-to-headline jump decisive (3x or more); five sizes at most; no orphan word; no paragraph over 75 characters or centered over three lines.
 7. Color: which holds most of the surface, which supports, where is the accent; the accent appears on the single action and one detail.
 8. Images: at least four real ones, every one doing a job, crops sharing ratios, nothing grey or stretched.
 9. Tells: run `slop-tells.md` on the render.
 10. Controls: every button named for its action; one dominant action per view.
-11. States: hover, focus, loading, error, empty exist.
+11. States: hover, focus, loading, error, empty exist; anything that opens is shown open; coverage per `definitive-ux/references/coverage.md`.
 12. Mobile: the same idea survives at 320px; nothing stacks into a generic column.
 13. Motion: one moment, earned, reduced-motion branch present.
 14. Substance: did removing the tells leave a hole? Add type size, a field of color, a real picture, full content.
@@ -81,4 +81,4 @@ Two builds of the same brief, a B2B electronic-invoicing SaaS pricing page. The 
 
 ## Output
 
-`design/direction.md` (written first, kept), the built page, the credits for any found imagery, the degraded-or-rendered critique with what was fixed, and a UX decisions note (3–6 bullets, each decision naming its inventory source and, where one applies, its law). Then the router's review loop runs `design-review` on the result.
+`design/direction.md` (written first, kept), the built page, the credits for any found imagery, the degraded-or-rendered critique with what was fixed, and a UX decisions note (3-6 bullets, each decision naming its inventory source and, where one applies, its law). Then the router's review loop runs `design-review` on the result.

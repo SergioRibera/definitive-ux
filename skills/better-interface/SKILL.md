@@ -76,7 +76,7 @@ Modals move focus inside on open and return it to the trigger on close. Backgrou
 
 ### 5. Minimum hit area
 
-Baseline 24×24 logical px; aim for 40×40 on desktop when density permits and 44×44 for touch targets. Check `min_width`/`min_height`, `interact_size`, `.min_w_*`. Extended hit areas must not overlap.
+Baseline 24x24 logical px; aim for 40x40 on desktop when density permits and 44x44 for touch targets. Check `min_width`/`min_height`, `interact_size`, `.min_w_*`. Extended hit areas must not overlap.
 
 ### 6. Label and type every control
 
@@ -100,7 +100,7 @@ Layout communicates before a single word is read. A good layout survives stress:
 
 ### 1. Group with space, not lines
 
-Negative space first, background surfaces second, separators last. The gap between groups is at least 2× the gap within a group (`.spacing(8.)` inside means `16.`+ between groups). A `separator()` or 1px border where spacing would carry the structure is a finding whose fix is deletion.
+Negative space first, background surfaces second, separators last. The gap between groups is at least 2x the gap within a group (`.spacing(8.)` inside means `16.`+ between groups). A `separator()` or 1px border where spacing would carry the structure is a finding whose fix is deletion.
 
 ### 2. Keep controls distinct from content
 
@@ -125,6 +125,10 @@ Breakpoints come from content, not device presets. Keep the expanded layout as l
 ### 7. Plan for growth and clipping
 
 No fixed widths or heights on text containers. Let rows wrap. Never park critical actions where a resize clips them. Check `.overflow(..)` and `.overflow_hidden()` on anything holding text or buttons.
+
+### 8. Contain every child in its parent
+
+A child that paints outside its parent is a defect, HIGH when it hides or displaces an action or content, MEDIUM otherwise. The usual cause is a prototype's "fill" copied as the toolkit's word for fill: in a design tool fill shares the axis with the siblings, in the code it may take all the remaining space or need a flex parent to share at all. Read the stack map's layout containment rows before writing or judging any growing child (in Freya, `Size::flex` needs `.content(Content::flex())` on the direct parent and `Size::fill()` pushes out any later sibling; on the web, a growing flex child needs `min-width: 0`). Verify at the minimum window size with the longest strings, not at the prototype's frame size.
 
 ## Writing
 

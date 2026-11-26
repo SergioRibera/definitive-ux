@@ -23,4 +23,4 @@ Retained, Elm-style: `State`, `Message`, `update`, `view`, optional `subscriptio
 | Theme | `Theme::custom(..)` with a `Palette`, or custom `StyleSheet`-style closures per widget; `application(..).theme(..)` |
 | Verification | `cargo check`; no snapshot harness in core; `iced_test` crate for simulated interaction |
 
-Web cheatsheet: focus ring → `Status::Active` style with a border; aria-label → not exposed, mark Not verified; reduced motion → a state flag read by the tween driver.
+Web cheatsheet: focus ring: `Status::Active` style with a border; aria-label: not exposed, mark Not verified; reduced motion: a state flag read by the tween driver.

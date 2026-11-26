@@ -12,10 +12,11 @@ Used when the stack is not Rust native. The specialist rules were written for th
 | Keyboard | Tab order, roving `tabindex` in composite widgets, Escape closes, Enter and Space activate |
 | Accessible name | `aria-label` on icon buttons, `<label for>` on inputs, `alt` on images, `aria-hidden` on decoration |
 | Reduced motion | `@media (prefers-reduced-motion: no-preference)` makes motion opt-in |
-| Hit area | 24×24 CSS px minimum (WCAG 2.5.8), 44×44 recommended; pad with a pseudo-element |
-| Spacing scale | Tailwind `p-1` 4px … `p-4` 16px … `p-6` 24px; arbitrary `p-[14px]` is off-grid |
+| Hit area | 24x24 CSS px minimum (WCAG 2.5.8), 44x44 recommended; pad with a pseudo-element |
+| Spacing scale | Tailwind `p-1` 4px ... `p-4` 16px ... `p-6` 24px; arbitrary `p-[14px]` is off-grid |
 | Type scale | `text-sm` 14px, `text-base` 16px, `text-lg` 18px; `leading-relaxed` 1.625; `max-w-prose` 65ch |
 | Truncation | `truncate`, `line-clamp-n`, `overflow-wrap: anywhere` for IDs |
+| Layout containment | prototype "fill" beside siblings is `flex: 1 1 0` plus `min-width: 0` (`flex-1 min-w-0`) on the growing child; fixed siblings get `flex-shrink: 0` (`shrink-0`); grid tracks are `minmax(0, 1fr)`, never bare `1fr` around long content; containers holding text set `overflow: hidden` or `overflow: auto`; `width: 100%` plus padding needs `box-sizing: border-box`; a flex column with a scrolling list needs `min-height: 0` on the list |
 | Tabular numbers | `tabular-nums` |
 | Motion | CSS transitions for state changes (interruptible), keyframes for one-shot sequences; animate `transform` and `opacity` only; `@starting-style` for entrances |
 | Press feedback | `:active { transform: scale(0.96) }`, `transition: transform 160ms ease-out` |

@@ -23,4 +23,4 @@ Declarative `.slint` UI compiled into Rust; Rust side holds models and callbacks
 | Embedded | `slint::platform` with `software-renderer`, no `std`, `phx` units, fonts embedded with `font-size` resolution, `Image` as `@image-url(..)` pre-rasterized; animations cheap only on opacity and position |
 | Verification | `cargo check` compiles `.slint` (build.rs); `slint-viewer` for live preview; `slint-lsp`; screenshot tests via `slint::testing` |
 
-Web cheatsheet: focus ring → a `has-focus` state on the control's border; aria-label → `accessible-label`; prefers-reduced-motion → a `global Settings { in property <bool> reduce-motion }` read in `animate` durations; hit area 44px → `min-width: 44px; min-height: 44px` on the `TouchArea` owner; tabular numbers → a tabular font family.
+Web cheatsheet: focus ring: a `has-focus` state on the control's border; aria-label: `accessible-label`; prefers-reduced-motion: a `global Settings { in property <bool> reduce-motion }` read in `animate` durations; hit area 44px: `min-width: 44px; min-height: 44px` on the `TouchArea` owner; tabular numbers: a tabular font family.

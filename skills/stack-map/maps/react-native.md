@@ -12,7 +12,7 @@
 | Keyboard | `KeyboardAvoidingView`, `returnKeyType`, `onSubmitEditing`; TV: `hasTVPreferredFocus`, `TVEventHandler` |
 | Accessibility | `accessible`, `accessibilityLabel`, `accessibilityRole="button"`, `accessibilityState`, `accessibilityHint`; `importantForAccessibility="no"` for decoration |
 | Motion | `react-native-reanimated` (`withSpring`, `withTiming`, `useSharedValue` on the UI thread), `Animated` legacy; `react-native-gesture-handler` for gestures; `AccessibilityInfo.isReduceMotionEnabled` |
-| Navigation | `@react-navigation/native` stack and bottom tabs (≤5), `expo-router` file routes; native back gesture kept |
+| Navigation | `@react-navigation/native` stack and bottom tabs (<=5), `expo-router` file routes; native back gesture kept |
 | Theme | a theme object in context, `useColorScheme()` for dark, semantic names |
 | Platform | `SafeAreaView` / `react-native-safe-area-context`, `Platform.select`, native wallet buttons from the payment SDK |
 | Verification | Expo Go or dev client on device, Jest with `@testing-library/react-native`, Detox |

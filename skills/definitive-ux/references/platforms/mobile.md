@@ -5,9 +5,9 @@ Touch first, one-handed reach, compact width, system gestures. Applies to native
 ## Conventions to check
 
 - **Safe areas**: nothing under the status bar, notch, home indicator, rounded corners, or the keyboard. Inputs scroll into view above the keyboard.
-- **Hit targets** 44×44pt iOS, 48×48dp Android, with spacing between adjacent targets.
+- **Hit targets** 44x44pt iOS, 48x48dp Android, with spacing between adjacent targets.
 - **Primary action in thumb reach**: bottom of the screen, full width or right-aligned; never a small text button top-right for the main step.
-- **Navigation**: iOS tab bar for 2–5 sections, navigation stack with edge-swipe back kept alive, sheets for self-contained tasks; Android bottom navigation ≤5, predictive back honored, top app bar. Never iOS patterns on Android or the reverse in a single-platform app; for a shared design, decide per component and say which.
+- **Navigation**: iOS tab bar for 2-5 sections, navigation stack with edge-swipe back kept alive, sheets for self-contained tasks; Android bottom navigation <=5, predictive back honored, top app bar. Never iOS patterns on Android or the reverse in a single-platform app; for a shared design, decide per component and say which.
 - **Text scaling**: Dynamic Type / sp units; layouts survive 200% text. Body 17pt iOS, 16sp Android; floor 11pt / 12sp.
 - **System controls** over custom: switches, segmented controls, pickers, action sheets, context menus, swipe actions.
 - **Dark appearance** first-class, semantic colors, no raw hex that breaks in dark or high contrast.

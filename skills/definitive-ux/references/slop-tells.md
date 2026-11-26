@@ -14,7 +14,7 @@ Before using any visual technique ask: what does this serve? Hierarchy, identity
 
 Tells are devices produced by default, everywhere, without a reason. They were good ideas once. Replacements are procedures (derive from the subject, draw from the direction), never a product, because every "use this instead" list becomes the next wave.
 
-### First wave (2023–2024)
+### First wave (2023-2024)
 
 | Tell | Status | Instead |
 | --- | --- | --- |
@@ -45,7 +45,7 @@ Tells are devices produced by default, everywhere, without a reason. They were g
 | Hero metric template: big number, small label, supporting stats | banned | content |
 | Side-stripe `border-left` accent on cards and alerts | banned | full border, tint, leading icon, or nothing |
 
-### Third wave (2025–2026): the fix that became the look
+### Third wave (2025-2026): the fix that became the look
 
 | Tell | Status | Instead |
 | --- | --- | --- |
@@ -67,7 +67,34 @@ Same-size card grids as page structure; nested cards (always wrong); a modal for
 
 ### Copy tells
 
-"Oops!", exclamation marks, "Seamless", "Effortless", "Elevate", "Unlock", "Supercharge", "Welcome back 👋", blame in errors, "Learn more" repeated, buttons that say "Submit" or "OK".
+"Oops!", exclamation marks, "Seamless", "Effortless", "Elevate", "Unlock", "Supercharge", "Welcome back" with a waving hand emoji, blame in errors, "Learn more" repeated, buttons that say "Submit" or "OK".
+
+### Character tells (banned everywhere)
+
+Typographic characters a model reaches for by reflex and a person typing on a keyboard rarely does. They mark text as generated faster than any word choice. Banned in UI copy, labels, placeholders, empty states, toasts, docs, reports, UX decision notes, commit messages and in this repo's own files. Named by code point so this file stays clean.
+
+| Character | Code point | Instead |
+| --- | --- | --- |
+| Middle dot as a separator | U+00B7 | comma, semicolon, a line break, or a real layout gap between items |
+| Bullet glyphs typed into text | U+2022, U+25AA, U+25CF | a real list element, or a comma |
+| Em dash | U+2014 | comma, colon, parentheses, or two sentences |
+| En dash | U+2013 | hyphen; "to" for ranges in prose (`14 to 16`, `14-16` in tables) |
+| Arrows in text | U+2190 to U+21FF (right arrow, hooked arrow, double arrow) | "then", "to", "becomes", a colon; `->` only inside code |
+| Ellipsis character | U+2026 | three periods `...` |
+| Curly quotes and apostrophes | U+201C, U+201D, U+2018, U+2019 | straight `"` and `'` |
+| Multiplication sign for sizes | U+00D7 | `x` (`44x44`) |
+| Comparison and plus-minus signs | U+2264, U+2265, U+00B1 | `<=`, `>=`, `+/-`, or "at most", "at least" |
+| Section sign | U+00A7 | "section 4" |
+| Check marks, crosses, stars, sparkles | U+2713, U+2714, U+2717, U+2605, U+2728 | a drawn icon from the icon set, or the word |
+| Emoji as icons, bullets, status or decoration | any | a drawn icon, a word, a status color plus text |
+
+Exceptions, kept narrow: characters that are the content itself (user data, math in a formula, letters of the user's language such as accented vowels), the macOS modifier key symbols inside a shortcut label where the platform draws them that way, and an icon font glyph rendered as an icon (not typed into a sentence). Review check, from the project root:
+
+```sh
+rg -n '[\x{00B7}\x{2022}\x{2013}\x{2014}\x{2018}\x{2019}\x{201C}\x{201D}\x{2026}\x{00D7}\x{2264}\x{2265}\x{00B1}\x{00A7}\x{2190}-\x{21FF}\x{2713}\x{2714}\x{2717}\x{2605}\x{2728}]'
+```
+
+Every hit outside the exceptions is a finding (Polish in a review, Blocking on generated copy in a build because it reads as AI-made on sight).
 
 ### Motion tells
 
@@ -89,7 +116,7 @@ In review: a tell is a finding only when it fails the purpose test for *this* su
 
 A page can avoid every tell above and still read as generated, because nothing in it was chosen. The signs: the system font stack or the one typeface every generated page uses; a palette anyone could guess from the category; the stock section sequence; no picture of the subject's world; every size and gap from the framework defaults. These are not bans; they are the absence of a decision, and the fix is the `art-direction` gate: inventory, argument, direction sheet, each choice citing its source.
 
-**Category-reflex check, two altitudes.** First order: could someone guess the theme, palette and type from the category alone (finance → navy and green; artisanal → cream and terracotta; developer tool → near-black and neon; wellness → pink and sage; kids → primary colors and rounded everything)? Second order: could they guess the aesthetic family from the category plus the obvious anti-reflex (fintech that is not navy → terminal dark mode; artisanal that is not cream → broadsheet serif)? Rework until neither answer is obvious. On operate surfaces the check still applies to the brand layer (accent, type, icon set), not to the controls.
+**Category-reflex check, two altitudes.** First order: could someone guess the theme, palette and type from the category alone (finance: navy and green; artisanal: cream and terracotta; developer tool: near-black and neon; wellness: pink and sage; kids: primary colors and rounded everything)? Second order: could they guess the aesthetic family from the category plus the obvious anti-reflex (fintech that is not navy becomes terminal dark mode; artisanal that is not cream becomes broadsheet serif)? Rework until neither answer is obvious. On operate surfaces the check still applies to the brand layer (accent, type, icon set), not to the controls.
 
 ## Performance tells (the costume of having an idea)
 
@@ -102,10 +129,10 @@ When a generator is told to decide, it performs deciding. The result reads as ge
 | Sentence-fragment headlines with a full stop ("No small print.") | a headline that says the claim |
 | One word of the headline in the accent color | one color for the headline |
 | Em dashes, arrows or hand glyphs as list bullets | plain bullets, checks, or no bullets |
-| Three typefaces; a characterful display grotesk at 0.9–1.0 leading over a quiet sans; mono for labels | one family, two at most, from the product or the subject |
+| Three typefaces; a characterful display grotesk at 0.9-1.0 leading over a quiet sans; mono for labels | one family, two at most, from the product or the subject |
 | Warm off-white ground with crimson, terracotta or ochre accent | the product's palette, or white and one accent |
 | A clever metaphor in every section heading | plain section names, the claim in the heading |
 | An interactive gadget the product does not have (estimator, calculator, configurator) | the product's real fragment; a gadget only if it exists |
 | "Only one animation" that is a staged entrance of a decoration | a transition on a real state change, or none |
 
-The AI-feel pass: before delivery, name the three elements a working designer would point at first and say "a model made this", and remove them. If none can be named, look again.
+The AI-feel pass: before delivery, name the three elements a working designer would point at first and say "a model made this", and remove them. If none can be named, look again. The pass always includes the character tells check on every string the build wrote.

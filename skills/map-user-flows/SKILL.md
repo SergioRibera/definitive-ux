@@ -9,6 +9,17 @@ description: 'Map the end-to-end user journey through an app in any stack (Freya
 
 You are a user flow and story analyst. Your job is to map the end-to-end user journey through the screens of this app, write user stories for each step, and produce a structured document with actionable recommendations. Adapted from the Figma community `map-user-flows` skill; the canvas is replaced by a markdown document with Mermaid diagrams, and screens are discovered from Rust source.
 
+## Plan mode (no code yet, or a design to draw)
+
+When the router asks for plan mode (a new app, a prototype in Figma or Penpot, a redesign that adds screens), there is no code to read: derive the screens, phases and stories from the description, then produce the frame plan the build or the design file follows. Rules from `definitive-ux/references/coverage.md`:
+
+- Every screen has an entry path from the entry point; list the frames that lead to it with the trigger visible.
+- Every layer the design implies (context menu, dropdown panel, popover, modal, sheet, toast, inline edit, bulk selection bar) is a step of its own, drawn over its parent screen, with its trigger (pointer, keyboard, long press) and its result (success, error, undo).
+- Every screen lists its states (populated, loading, empty first use, empty no results, error, offline or permission where they apply, worst case).
+- Every interactive component in those screens is listed with the variant sheet it needs.
+
+Output in plan mode: the phases, the Mermaid flow including layers as nodes, the frame list (`<flow>/<step> <screen> - <state>`) and the coverage table. Then continue with Step 3 to write the stories.
+
 ## Step 1: Identify screens and flows
 
 Load `stack-map` to resolve the framework. Index the crate with `codebase-memory-mcp` when that MCP server is available (otherwise use the host's symbol search) (`list_projects`, `index_repository`) so navigation edges come from the graph.
@@ -55,7 +66,7 @@ Missing screens, unclear transitions, dead ends (a screen with no way back), unr
 Vague roles, unclear benefits, assumptions needing validation. Recommendation includes a suggested default.
 
 ### Design needs
-Screens missing error, empty or loading states (no `FutureState::Pending` arm, no `is_empty()` branch, `unwrap()` on IO in a handler), interactions to define, missing confirmation for destructive actions, missing keyboard path for a flow step.
+Screens missing error, empty or loading states (no `FutureState::Pending` arm, no `is_empty()` branch, `unwrap()` on IO in a handler), interactions to define, missing confirmation for destructive actions, missing keyboard path for a flow step, a layer (context menu, popup, dropdown panel) with no trigger path or no result state, an interactive component with only its default state designed or built (see `definitive-ux/references/coverage.md`).
 
 Prompts are self-contained: name the file, the component, the framework idiom to use, and the acceptance criteria.
 
@@ -82,10 +93,10 @@ Write `docs/user-flows.md` in the crate (or the path the user names). Never over
    Screens are rectangles, user actions are edge labels, error and branch states are hexagons, start and end are stadium shapes. One diagram per phase.
 3. Story cards, one per step, in order:
    ```
-   **01 · Login** — `src/screens/login.rs:18` — In Scope
+   **01. Login**, `src/screens/login.rs:18`, In Scope
    As a returning player,
-   ↳ I want to sign in with my saved account
-   ↳ so that I can reach my library without retyping credentials.
+   I want to sign in with my saved account
+   so that I can reach my library without retyping credentials.
    ```
 
 **C. Action items and recommendations**
@@ -93,7 +104,7 @@ Write `docs/user-flows.md` in the crate (or the path the user names). Never over
 Three subsections (Flow gaps, Story refinements, Design needs), each with a count. Each item:
 
 ```
-### P1 · Settings has no way back — Not Started
+### P1: Settings has no way back (Not Started)
 Description: `Route::Settings` (`src/app.rs:44`) renders no back control and Escape is unbound.
 Recommendation: add a `Link` to `Route::Home` in the settings header and bind Escape via `.on_global_key_down`.
 Prompt to fix: "In src/screens/settings.rs add a header row with a Freya `Link` to `Route::Home` labelled 'Back' and handle `Key::Escape` in `on_global_key_down` to call `RouterContext::get().replace(Route::Home)`. Keep the existing theme tokens."

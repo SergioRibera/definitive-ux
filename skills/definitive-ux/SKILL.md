@@ -1,6 +1,6 @@
 ---
 name: definitive-ux
-description: 'The definitive UI/UX orchestrator for any interface in any stack and form factor. ALWAYS use this skill first for anything about an interface, screen, app, website, landing, pricing page, dashboard, form, onboarding, component, layout, theme, tokens, design system, icons, typography, spacing, animation, usability, accessibility, user flow, native feel, or "make it look less generic": Rust desktop (Freya, egui, gpui, Slint, Iced), Rust web (Leptos, Dioxus, Yew), Rust mobile, TV, watch, embedded and HMI, terminal UIs (ratatui), hybrids (Tauri, Electron), plain web (HTML, React, Vue, Svelte), SwiftUI, Compose, Flutter and React Native. Covers build, redesign, review, audit, critique, polish, bolder, quieter, distill, harden, motion, spacing, component cleanup, design source and tokens, art direction, stress tests, PRDs and user stories from code, and quick UX questions, even when the user never says "UX" or "design". It classifies the intent, detects the stack and form factor, picks the specialist skills, runs them in order and delivers one consolidated report.'
+description: 'The definitive UI/UX orchestrator for any interface in any stack and form factor. ALWAYS use this skill first for anything about an interface, screen, app, website, landing, pricing page, dashboard, form, onboarding, component, prototype or mockup in Figma or Penpot, layout, theme, tokens, design system, icons, typography, spacing, animation, usability, accessibility, user flow, native feel, or "make it look less generic": Rust desktop (Freya, egui, gpui, Slint, Iced), Rust web (Leptos, Dioxus, Yew), Rust mobile, TV, watch, embedded and HMI, terminal UIs (ratatui), hybrids (Tauri, Electron), plain web (HTML, React, Vue, Svelte), SwiftUI, Compose, Flutter and React Native. Covers build, prototypes with every variant, state and flow drawn, redesign, review, audit, critique, polish, bolder, quieter, distill, harden, motion, spacing, component cleanup, design source and tokens, art direction, stress tests, PRDs and user stories from code, and quick UX questions, even when the user never says "UX" or "design". It classifies the intent, detects the stack and form factor, picks the specialist skills, runs them in order and delivers one consolidated report.'
 ---
 
 # definitive-ux
@@ -16,8 +16,8 @@ Pick one primary intent. Secondary intents become support steps.
 | Intent | Signals (ES/EN) | Primary skill |
 | --- | --- | --- |
 | **Question** | one specific doubt, a threshold, "which principle applies" | `laws-of-ux` quick mode |
-| **Build new** | "quiero hacer", "crea", "arma", "build", new screen/app/site/landing/pricing/onboarding | `design-source` if no theme exists → **persuade**: `art-direction` gate (direction.md before any markup; the laws are constraints inside it) · **operate/read**: `laws-of-ux` build rules + platform file → build → review loop |
-| **Redesign** | "rediseñar", "modernizar", "se ve viejo", "hazlo premium", "menos genérico" | `analyze-components` → `design-review` baseline → plan → build → review loop |
+| **Build new** | "quiero hacer", "crea", "arma", "build", new screen/app/site/landing/pricing/onboarding | `design-source` if no theme exists, then **persuade**: `art-direction` gate (direction.md before any markup; the laws are constraints inside it); **operate/read**: `laws-of-ux` build rules + platform file, then build, then review loop |
+| **Redesign** | "rediseñar", "modernizar", "se ve viejo", "hazlo premium", "menos genérico" | `analyze-components`, then `design-review` baseline, then plan, then build, then review loop |
 | **Review / audit** | "revisa", "critica", "auditar", "antes de lanzar", "is it ready" | `better-interface` full, or `design-review` fast; see Step 4 |
 | **Change review** | branch, PR, diff, "lo que cambié" | `better-interface` change-scoped |
 | **Polish / feel** | "pulir", "detalles", "no se siente nativo", "craft", "fluido" | `design-review` + `find-animation-opportunities` + platform conventions |
@@ -25,10 +25,11 @@ Pick one primary intent. Secondary intents become support steps.
 | **Quieter** | "bájale", "demasiado", "cansa", "sobrecargado" | `design-review` with `slop-tells.md` + `spacing-audit` |
 | **Distill** | "simplificar", "quitar", "demasiadas opciones", "menos" | `laws-of-ux` (Hick, Occam, Tesler) + `map-user-flows` to find what carries the task |
 | **Harden** | "producción", "edge cases", "errores", "i18n", "qué pasa si falla" | `break-ui` + `better-interface` writing and layout domains |
-| **Motion** | "animar", "más vivo", "se siente muerto", "transición", "spring" | `find-animation-opportunities` (where) → `animate` (build one) / `improve-animations` (fix existing) |
+| **Motion** | "animar", "más vivo", "se siente muerto", "transición", "spring" | `find-animation-opportunities` (where), then `animate` (build one) / `improve-animations` (fix existing) |
 | **Spacing** | "espaciado", "desalineado", "padding", "4/8", "ritmo" | `spacing-audit` |
 | **Components** | "limpiar componentes", "duplicados", "inventario", "design system" | `analyze-components` |
 | **Design source / tokens / theme** | "tokens", "tema", "dark mode", "DESIGN.md", "consistencia entre plataformas", "misma fuente de diseño" | `design-source` |
+| **Prototype / design file** | "prototipo", "mockup", "en figma", "en penpot", "diseña la pantalla", "diseña el componente", "wireframe" | `map-user-flows` plan mode, then the frames per `references/coverage.md` (variant sheets, screen states, one frame per layer, entry paths), see P25 |
 | **Flows / PRD** | "user stories", "flujo", "mapa de pantallas", "PRD", "qué pantallas faltan" | `map-user-flows` |
 | **Stress test** | "qué pasa con nombres largos", "datos reales", "edge cases visuales" | `break-ui` |
 | **Ethics** | "dark pattern", "consent", "cancel flow", "pre-checked" | `laws-of-ux` ethics inside whatever review runs |
@@ -75,15 +76,18 @@ Unified severity:
 
 | Unified | better-interface | design-review | laws-of-ux | analyze / flows / break-ui |
 | --- | --- | --- | --- | --- |
-| **Blocking** | HIGH | 🔴 | Defect High | P1 |
-| **Important** | MEDIUM | 🟠 | Defect Medium, Risk | P2 |
-| **Polish** | LOW | 🟡 | Defect Low, Suggestion | P3 |
+| **Blocking** | HIGH | Blocking | Defect High | P1 |
+| **Important** | MEDIUM | Important | Defect Medium, Risk | P2 |
+| **Polish** | LOW | Polish | Defect Low, Suggestion | P3 |
 
 Merge rules:
 
 - One root cause is one finding with every location. The owner of the rule keeps the row; others fold their Why into it.
 - Every finding keeps `file:line` or the exact screen and element. No evidence, no finding.
 - Purpose test on every visual finding and every build decision (`references/slop-tells.md`): a technique with no stated purpose is a finding; removing it without adding substance is also a finding. On a persuade build, a missing `design/direction.md`, an unstated default, a category palette, a performance tell on a product surface, or an invented product feature is Blocking on the build itself; the category-reflex check and the AI-feel pass run before delivery.
+- Coverage on every build and prototype (`references/coverage.md`): each interactive component with its variant sheet (open, hover, focus, selected, disabled, error, as the platform allows), each screen with its states, each layer (context menu, dropdown panel, modal, toast) as its own frame over its parent, each of them reachable by a drawn entry path. A missing one is Blocking on the build; the delivery note carries the coverage table.
+- Containment on every build from a prototype: each growing child translated with the stack map's layout containment rows and checked at the minimum window size. A child painting outside its parent is Blocking when it hides or displaces an action.
+- Character tells (`references/slop-tells.md`): reports, notes, UI copy and docs use plain ASCII punctuation. No middle dot separators, em or en dashes, typed arrows, ellipsis character, curly quotes, emoji status markers. The report skeleton below follows the rule.
 - At most one or two Laws of UX per finding.
 - Cap 15 (full) or 5 (quick); Blocking never falls off the cap.
 - Read-only by default. Edits only when asked or where a playbook step says "after confirmation". Rust edits follow `rust-engineering` and `cargo check`.
@@ -107,6 +111,9 @@ Merge rules:
 | Tokens, theme, DESIGN.md | `design-source` |
 | Direction, imagery, tells on persuade surfaces | `art-direction` |
 | Missing screens and states across a flow | `map-user-flows` |
+| Variant, state and layer coverage of a design or build | `references/coverage.md`, applied by `map-user-flows` (flows, entry paths) and `analyze-components` (component states) |
+| Child overflow, fill and flex translation | `better-interface` layout (rule 8); API rows in `stack-map` |
+| Character tells (typographic unicode) | `references/slop-tells.md` |
 | Worst-case data | `break-ui` |
 | Dark patterns, defaults, choice counts, thresholds | `laws-of-ux` |
 | API names per framework | `stack-map` |
@@ -116,13 +123,13 @@ Merge rules:
 
 ```markdown
 # UX report: <scope>
-**Intent:** … · **Stack:** … · **Form factor:** … · **Register:** … · **Depth:** … · **Skills run:** …
-**Assumed primary task and user:** …
-**Verdict:** Block | Approve | Ship with polish list — one sentence why.
+**Intent:** ...; **Stack:** ...; **Form factor:** ...; **Register:** ...; **Depth:** ...; **Skills run:** ...
+**Assumed primary task and user:** ...
+**Verdict:** Block | Approve | Ship with polish list, plus one sentence on why.
 
 ## Blocking
 ### 1. <title>
-- Evidence: `file:line` or screen/element · Why: <rule, law if useful> · Fix: <exact value in the project's idiom>
+- Evidence: `file:line` or screen/element; Why: <rule, law if useful>; Fix: <exact value in the project's idiom>
 ## Important
 ## Polish
 ## Risks (need data to confirm)
@@ -132,7 +139,7 @@ Merge rules:
 ## Next step
 ```
 
-Empty sections are omitted. Build intents replace the report with the artifact plus a UX decisions note (3–6 bullets, decision + law), then the review loop runs on what was built.
+Empty sections are omitted. Build intents replace the report with the artifact plus a UX decisions note (3-6 bullets, decision + law), plus the coverage table from `references/coverage.md`, then the review loop runs on what was built.
 
 ## Manual invocation
 

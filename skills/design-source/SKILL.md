@@ -22,8 +22,8 @@ One product, many targets, one source. The source is a `DESIGN.md` plus a token 
 
 1. **Identity**: one paragraph on who this is for, where it is used (the physical scene: light, distance, input), and the one adjective it must not be.
 2. **Registers**: which surfaces are *persuade* (marketing), *operate* (tools, settings), *read* (docs); the design leads in the first and serves in the other two.
-3. **Color strategy**, one of: restrained (tinted neutrals + one accent ≤10% of the surface), committed (one saturated color carries 30–60%), full palette (3–4 named roles), drenched (the surface is the color). Then the semantic roles: ground, surface, raised, ink, muted, accent, danger, warning, success, focus, selection. Light and dark values for each; contrast pairs listed with their ratio.
-4. **Type**: families (≤2), the scale with semantic names (`display`, `title`, `body`, `label`, `mono`), line heights by role, measure cap, tabular numerals policy. Per form factor sizes: desktop body 14–16, mobile 16–17, TV 28+, watch 16–18, embedded 18+.
+3. **Color strategy**, one of: restrained (tinted neutrals + one accent <=10% of the surface), committed (one saturated color carries 30-60%), full palette (3-4 named roles), drenched (the surface is the color). Then the semantic roles: ground, surface, raised, ink, muted, accent, danger, warning, success, focus, selection. Light and dark values for each; contrast pairs listed with their ratio.
+4. **Type**: families (<=2), the scale with semantic names (`display`, `title`, `body`, `label`, `mono`), line heights by role, measure cap, tabular numerals policy. Per form factor sizes: desktop body 14-16, mobile 16-17, TV 28+, watch 16-18, embedded 18+.
 5. **Spacing and shape**: base unit, the allowed steps, radius scale (and the concentric rule), elevation scale (shadow or tone step), border policy.
 6. **Density**: per form factor, the row height and gap defaults.
 7. **Motion tokens**: durations (fast, base, slow), easings (enter, exit, move), `reduce_motion` policy. Values from `definitive-ux/references/motion-standards.md`.

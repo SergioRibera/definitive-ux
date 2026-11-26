@@ -7,7 +7,7 @@ Shared rulebook for `animate`, `find-animation-opportunities`, `improve-animatio
 | Frequency | Decision |
 | --- | --- |
 | 100+ times a day: shortcuts, command palette, tab switch, focus moves, core navigation | Never |
-| Tens a day: hover, list navigation, frequent toggles, panel resize | Remove, or near-imperceptible (≤120ms, subtle) |
+| Tens a day: hover, list navigation, frequent toggles, panel resize | Remove, or near-imperceptible (<=120ms, subtle) |
 | Occasional: modals, drawers, toasts, menus, settings | Standard |
 | Rare: onboarding, empty states, success, celebration | Delight allowed |
 
@@ -31,14 +31,14 @@ Prefer exponential ease-out families (quart, quint, expo). Never ease-in on an e
 
 | Element | ms |
 | --- | --- |
-| Press feedback | 100–160 |
-| Tooltip, small popover | 125–200 |
-| Dropdown, select, menu | 150–250 |
-| Modal, drawer, sheet | 200–500 |
-| Page or screen transition | 200–350 |
+| Press feedback | 100-160 |
+| Tooltip, small popover | 125-200 |
+| Dropdown, select, menu | 150-250 |
+| Modal, drawer, sheet | 200-500 |
+| Page or screen transition | 200-350 |
 | Marketing, onboarding | longer, authored |
 
-UI under 300ms. Exit at about 70% of the enter duration. Desktop at the low end, mobile mid, TV focus 150–250, embedded ≤150.
+UI under 300ms. Exit at about 70% of the enter duration. Desktop at the low end, mobile mid, TV focus 150-250, embedded <=150.
 
 ## Properties
 
@@ -46,7 +46,7 @@ Animate opacity, scale, translation, color, and clip. Avoid animating layout-dri
 
 ## Origin and direction
 
-Popovers, menus and selects scale from the edge of their trigger (transform origin at the anchor). Modals stay centered. Toasts and sheets exit the way they entered (same edge, same distance). Lists enter with a small offset (4–8px) and opacity, never from scale 0.
+Popovers, menus and selects scale from the edge of their trigger (transform origin at the anchor). Modals stay centered. Toasts and sheets exit the way they entered (same edge, same distance). Lists enter with a small offset (4-8px) and opacity, never from scale 0.
 
 ## Interruptible
 
@@ -54,11 +54,11 @@ A state change that can reverse mid-way must retarget from the current value, no
 
 ## Springs and gestures (fluid interfaces)
 
-Motion starts from the current on-screen value, inherits the user's velocity, projects momentum forward, resists at boundaries (rubber-band), and can be grabbed and redirected at any instant. Dismiss on velocity (about 0.11 px/ms) rather than distance alone. Springs: duration 300–500ms, bounce 0.1–0.3 on gestures, 0 on UI state changes. Where the toolkit has no spring (Freya, egui, Slint), approximate with `Function::Back`/overshoot curves kept under 10% overshoot, or ease-out with no bounce.
+Motion starts from the current on-screen value, inherits the user's velocity, projects momentum forward, resists at boundaries (rubber-band), and can be grabbed and redirected at any instant. Dismiss on velocity (about 0.11 px/ms) rather than distance alone. Springs: duration 300-500ms, bounce 0.1-0.3 on gestures, 0 on UI state changes. Where the toolkit has no spring (Freya, egui, Slint), approximate with `Function::Back`/overshoot curves kept under 10% overshoot, or ease-out with no bounce.
 
 ## Stagger
 
-Only for infrequent group entrances the user sees occasionally: 30–80ms between items, capped at about 10 items, never blocking input, never on lists that refresh often.
+Only for infrequent group entrances the user sees occasionally: 30-80ms between items, capped at about 10 items, never blocking input, never on lists that refresh often.
 
 ## First render
 

@@ -4,16 +4,16 @@ Each playbook is a sequence. Read-only steps never touch source. Steps marked **
 
 ## P1. New native app from zero (Rust)
 
-Trigger: "quiero hacer una app de escritorio", "nuevo proyecto freya/egui/gpui", "arma la UI de…".
+Trigger: "quiero hacer una app de escritorio", "nuevo proyecto freya/egui/gpui", "arma la UI de...".
 
 1. `stack-map`: detect or choose the framework; state the idioms the build will use.
 2. `map-user-flows` in **plan mode**: with no code yet, derive screens, phases and stories from the description. Output becomes the build plan. Ask the entry point and platform if ambiguous.
 3. `laws-of-ux` build rules: one primary action per view, chunking, defaults, states, targets, progress. Decide before coding.
-4. Build with `rust-engineering` (and `freya` when applicable). Theme tokens first, components second, screens third. Every screen gets loading, empty and error branches from day one.
+4. Build with `rust-engineering` (and `freya` when applicable). Theme tokens first, components second, screens third. Every screen gets loading, empty and error branches from day one; every interactive component gets every state in its row of `coverage.md`; every growing child is translated with the stack map's layout containment rows (Freya: `Size::flex` only under `.content(Content::flex())`).
 5. `spacing-audit` on the new code, summary only, then snap.
-6. `better-interface` quick mode on the entry flow.
+6. `better-interface` quick mode on the entry flow, layout rule 8 (containment) at the minimum window size included.
 7. `find-animation-opportunities` in reject-heavy posture; implement at most the top one if the user wants motion.
-8. Report: the built artifact, a "UX decisions" note, the quick review findings.
+8. Report: the built artifact, a "UX decisions" note, the coverage table, the quick review findings.
 
 ## P2. Company website or landing page (web)
 
@@ -46,7 +46,7 @@ Trigger: "rediseñar", "modernizar", "se ve viejo", "hazlo premium", "mejora la 
 2. `analyze-components` read-only: inventory, duplicates, hardcoded tokens. The redesign must not multiply components.
 3. `design-review` on the current state as the **baseline**. Save it; it is the before.
 4. `map-user-flows` if the redesign touches more than one screen, to catch missing states before restyling.
-5. Plan: list the findings the redesign will resolve, the tokens it will introduce, the components it will consolidate. **confirm**.
+5. Plan: list the findings the redesign will resolve, the tokens it will introduce, the components it will consolidate, and the coverage table (`coverage.md`) of states, layers and entry paths the redesign will draw or build. **confirm**.
 6. Implement with `rust-engineering` or the web aesthetics skill. Tokens first.
 7. `spacing-audit` summary then snap.
 8. `better-interface` full on the result. Compare against the baseline; every baseline Blocking must be gone.
@@ -60,7 +60,7 @@ Trigger: "antes de lanzar", "is it ready", "auditoría", "release".
 1. Stack detection and index.
 2. `better-interface` full, all five domains, with `laws-of-ux` areas `feedback-states`, `forms-input`, `ethics` loaded for Why cells.
 3. `spacing-audit` summary only (no edits); its systemic finding becomes one row.
-4. `design-review` contrast numbers (§4) if the theme has not been measured.
+4. `design-review` contrast numbers (section 4) if the theme has not been measured.
 5. Verdict `Block` or `Approve`. Blocking list first. Offer `--apply` for the safe ones.
 
 ## P6. Change review (branch, PR, diff)
@@ -121,7 +121,7 @@ Trigger: "formulario", "checkout", "pago", "validación", "abandono".
 
 1. `laws-of-ux` `areas/forms-input.md` including the code red flags for the stack.
 2. `better-interface` accessibility and writing domains (labels, errors, keyboard).
-3. `design-review` §6 states: loading on submit, never wipe data on error, one dominant submit.
+3. `design-review` section 6 states: loading on submit, never wipe data on error, one dominant submit.
 4. `laws-of-ux` ethics on defaults and consent.
 
 ## P13. Dashboard or data-dense tool
@@ -139,7 +139,7 @@ Trigger: "accesibilidad", "teclado", "screen reader", "contraste", "a11y".
 
 1. `stack-map` keyboard/focus/a11y rows (what the toolkit can and cannot expose).
 2. `better-interface` accessibility domain only, every trigger is Blocking.
-3. `design-review` §4 contrast numbers for both theme variants.
+3. `design-review` section 4 contrast numbers for both theme variants.
 4. Where the toolkit cannot expose a name or role (gpui today), one Important finding naming the platform gap, not one per element.
 
 ## P15. Theme, dark mode, tokens
@@ -147,7 +147,7 @@ Trigger: "accesibilidad", "teclado", "screen reader", "contraste", "a11y".
 Trigger: "tema", "dark mode", "modo oscuro", "tokens", "colores".
 
 1. `analyze-components` hardcoded-style detection only.
-2. `design-review` §4 and §10: contrast in both modes, consistent radii and elevation.
+2. `design-review` section 4 and section 10: contrast in both modes, consistent radii and elevation.
 3. `better-interface` polish: image outlines per mode, icon recoloring from `currentColor` equivalents.
 
 ## P16. Internationalization
@@ -171,7 +171,8 @@ Trigger: an image or design link and "qué opinas", "revisa".
 
 1. `design-review` from the render. Ask the viewport and theme.
 2. `laws-of-ux` areas matching the surface for Why.
-3. Code-level domains (keyboard, names, states not visible) marked Not verified. Offer to review the source.
+3. Coverage check (`coverage.md`): list the components shown only in their default state, the layers mentioned with no frame, and the screens with no entry path. Each is a finding.
+4. Code-level domains (keyboard, names, states not visible) marked Not verified. Offer to review the source.
 
 ## Combining rules
 
@@ -188,7 +189,7 @@ Trigger: "tokens", "theme", "dark mode", "DESIGN.md", "que se vea igual en deskt
 1. `stack-map` for every target in the workspace.
 2. `design-source` in **document** mode if code exists, **create** otherwise. Read-only until the files are proposed. **confirm**.
 3. `design-source` **derive** for each target; `analyze-components` lists the components still reading literals; **extract** after confirmation.
-4. `design-review` §4 contrast in both modes on the derived themes.
+4. `design-review` section 4 contrast in both modes on the derived themes.
 
 ## P20. Persuade surface: landing, marketing, launch, store page
 
@@ -197,7 +198,7 @@ Trigger: "landing", "web para mi empresa", "página de producto", "portfolio", "
 1. Stack and form factor (web most often; a native showcase screen sometimes).
 2. `design-source` if the product has no tokens yet (the direction's palette and type become the semantic layer).
 3. `art-direction` gate: `design/direction.md` with inventory, argument, three directions, the chosen one and the sheet, written before any markup. **confirm** the chosen direction in one line when the brief is vague; otherwise state it and continue.
-4. Build in the stack's idiom.
+4. Build in the stack's idiom, meeting `coverage.md` for every interactive element (hover, focus, open, selected, error) and the stack map's containment rows.
 5. `art-direction` look-and-fix passes on the render, or in degraded form from the markup when nothing can render (say so); then `design-review` for Blocking items.
 6. `find-animation-opportunities` for the one signature moment.
 
@@ -207,7 +208,7 @@ Replaces P2 for web sites; P2 steps 3 to 6 now live here.
 
 Trigger: "más audaz", "bájale", "simplificá".
 
-- Bolder: `art-direction` direction pass (idea, color strategy one step up: restrained → committed → full), then `design-review`. Never add tells to add energy.
+- Bolder: `art-direction` direction pass (idea, color strategy one step up: restrained, then committed, then full), then `design-review`. Never add tells to add energy.
 - Quieter: `design-review` with `slop-tells.md`, `spacing-audit`, reduce the color strategy one step, remove motion that fails the gate.
 - Distill: `map-user-flows` to find what the task needs, `laws-of-ux` Hick/Occam/Tesler, then `better-interface` quick on the reduced surface. Removed options go behind progressive disclosure, never deleted if the system cannot decide for the user.
 
@@ -238,6 +239,20 @@ Trigger: "llevarlo a TV", "versión para reloj", "HMI embebido", "que se sienta 
 2. `design-source` derive for the target (density, type sizes, motion tokens change).
 3. `map-user-flows` on the existing app to decide which flows survive on the new form factor (watch keeps one or two).
 4. Build; `better-interface` with the platform file leading; `break-ui` at the form factor's worst case (TV: 10-foot text; watch: round clipping; embedded: exact pixels).
+
+## P25. Prototype or design file (Figma, Penpot, HTML mockup)
+
+Trigger: "prototipo", "mockup", "en figma", "en penpot", "diseña la pantalla", "diseña el componente", "wireframe", "pantallas para".
+
+1. `stack-map` for the target the design will be implemented in (it decides which states exist: hover on pointer platforms, focus on TV) and the platform file.
+2. `design-source`: tokens exist or are created first; every frame reads them.
+3. `map-user-flows` in **plan mode**: entry point, steps, branches, exits. Every screen and every layer gets an entry path. Output is the frame list.
+4. Coverage plan from `coverage.md`: per component the variant sheet, per screen the states, per layer (context menu, dropdown panel, modal, sheet, toast, inline edit) its own frame over the parent screen, per action its result frame. Show the frame list and the coverage table before drawing when the scope is more than one screen. **confirm**.
+5. Draw. Figma through the `figma-use` and `figma-generate-design` skills (component sets with a `State` property); Penpot through the Penpot MCP after reading its high-level overview (components per state when variants are not available). Auto layout on every frame with sizing set on purpose (hug, fixed, fill). Prototype links wired: click navigates or opens the overlay, hover swaps variants on pointer platforms, every overlay has a close path.
+6. Review the file against the coverage table: every row drawn or named as a gap with the decision it needs. `design-review` on the key frames.
+7. Handoff note: the coverage table, plus for every frame that uses fill beside siblings the containment translation for the target stack (Freya: parent `.content(Content::flex())`, child `Size::flex(1.)`), so the implementation does not overflow.
+
+A file that shows a dropdown only closed, a list whose context menu exists only as a note, or a detail screen with no frame leading to it fails this playbook.
 
 ## Combining rules (amended)
 

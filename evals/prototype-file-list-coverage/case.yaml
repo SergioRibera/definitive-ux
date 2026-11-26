@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: prototype-file-list-coverage
+expected_outcome: |
+  prototype.html is a clickable HTML prototype of a desktop file manager that meets the coverage contract: a flow
+  plan exists before the frames (entry point, steps, layers, exits); the sort dropdown is shown closed, open with its
+  panel, with an item highlighted and with the selected item marked; list rows are shown default, hover, focus and
+  selected; the context menu is drawn open over the list on a specific row, with its entry path (row under the
+  pointer and right click, plus the keyboard path) and the result of its actions (rename inline edit, delete with
+  undo or confirmation); the list has loading, empty and error states; screens and layers are linked so the flow can
+  be clicked through. A coverage table lists each component and screen state with its frame. All text uses plain
+  ASCII punctuation.

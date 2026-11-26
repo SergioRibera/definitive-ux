@@ -27,7 +27,7 @@ Index the crate with `codebase-memory-mcp` when the review spans more than one f
 
 Load the platform file from `definitive-ux/references/platforms/` for the form factor; it sets the thresholds (hit areas, type sizes, focus model). Load `definitive-ux/references/slop-tells.md` for the purpose test and the tells.
 Review every dimension in `checklist.md` (same directory):
-hierarchy and layout · typography · spacing and rhythm · color and contrast · motion · component states · accessibility · window sizes · content and copy · consistency and theme.
+hierarchy and layout; typography; spacing and rhythm; color and contrast; motion; component states; accessibility; window sizes; content and copy; consistency and theme.
 
 Check actual numbers where possible: contrast ratios from the theme's color values, line heights, measure in characters, hit target px, animation durations in `.time(..)`, `animate_bool_with_time`, `Duration::from_millis`. Numbers beat vibes.
 
@@ -61,9 +61,9 @@ Group findings by severity, most important first. Lead with the few that matter;
 
 Severity tiers:
 
-- 🔴 **Blocking**: broken, keyboard-unreachable, fails WCAG AA contrast, clipped at the minimum window size, or destructive with no confirmation.
-- 🟠 **Important**: noticeably hurts hierarchy, readability, usability or consistency.
-- 🟡 **Polish**: refinement that sharpens the craft.
+- **Blocking**: broken, keyboard-unreachable, fails WCAG AA contrast, clipped at the minimum window size, or destructive with no confirmation.
+- **Important**: noticeably hurts hierarchy, readability, usability or consistency.
+- **Polish**: refinement that sharpens the craft.
 
 End with **Strengths** (2 to 4 things done well) and, if useful, the single highest-leverage change to make first.
 

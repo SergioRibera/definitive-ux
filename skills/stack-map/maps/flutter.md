@@ -12,7 +12,7 @@
 | Keyboard and focus | `Focus`, `FocusNode`, `Shortcuts` + `Actions`, `FocusTraversalGroup`; TV: `Focus` with a visible focused decoration |
 | Accessibility | `Semantics(label:, button: true, excludeSemantics:)`, `MergeSemantics`, `ExcludeSemantics`; `Tooltip` doubles as a label |
 | Motion | `AnimatedContainer`, `AnimatedOpacity`, `AnimationController` + `CurvedAnimation(curve: Curves.easeOutCubic)`, `Hero`, implicit animations; `MediaQuery.disableAnimations` |
-| Navigation | `Navigator 2.0` / `go_router`, `BottomNavigationBar` ≤5, `showModalBottomSheet`, `showDialog` |
+| Navigation | `Navigator 2.0` / `go_router`, `BottomNavigationBar` <=5, `showModalBottomSheet`, `showDialog` |
 | Theme | `ThemeData(colorScheme: ColorScheme.fromSeed(..))`, `ThemeMode.system`, extensions for custom tokens |
 | Platform | `SafeArea`, `Platform.isIOS` for adaptive widgets (`Cupertino*`), `MediaQuery.sizeOf` for breakpoints; desktop: `MenuBar`, `PlatformMenuBar` on macOS |
 | Verification | `flutter test` widget tests, golden tests, `flutter run -d` on device |

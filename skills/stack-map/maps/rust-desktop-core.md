@@ -41,10 +41,55 @@ Read the project's own conventions before judging: `CLAUDE.md`, `AGENTS.md`, `CO
 | Radius | `.corner_radius(8.)`, `CornerRadius::new(..)` | `Frame::corner_radius(CornerRadius::same(8))` (`u8`), `visuals.window_corner_radius` | `.rounded_md()`, `.rounded(px(..))` |
 | Shadow | `.shadow((0., 4., 20., 4., (0, 0, 0, 80)))`, `Shadow::new()` | `Frame::shadow(Shadow {..})`, `visuals.window_shadow` | `.shadow_sm()`, `.shadow_md()`, `.shadow_lg()` |
 | Border | `.border(Border::new()..)`, `BorderAlignment::Inner` | `Frame::stroke(Stroke::new(1., color))` | `.border_1()`, `.border_color(..)` |
-| Size | `.width(Size::fill())`, `Size::px`, `Size::percent`, `Size::flex`, `.expanded()` | `ui.set_width`, `ui.set_min_size`, `allocate_ui` | `.w_full()`, `.size_4()`, `.flex_1()`, `.min_w_0()` |
+| Size | `.width(Size::fill())`, `Size::px`, `Size::percent`, `Size::flex` (needs a `Content::flex()` parent, see Layout containment), `.expanded()` on `Button` and `Input` only | `ui.set_width`, `ui.set_min_size`, `allocate_ui` | `.w_full()`, `.size_4()`, `.flex_1()`, `.min_w_0()` |
 | Alignment | `.center()`, `.main_align(..)`, `.cross_align(..)`, `.horizontal()`, `.vertical()` | `ui.horizontal`, `ui.vertical`, `Layout`, `ui.columns` | `.flex()`, `.flex_col()`, `.items_center()`, `.justify_between()` |
 
 gpui spacing tokens follow Tailwind rems at 16px root: `_0p5` 2px, `_1` 4, `_1p5` 6, `_2` 8, `_2p5` 10, `_3` 12, `_4` 16, `_5` 20, `_6` 24, `_8` 32, `_10` 40, `_12` 48, `_16` 64, `_20` 80, `_24` 96. Any `.p(px(n))` or `.gap(px(n))` literal is an escape hatch and should be checked against the scale.
+
+### Layout containment
+
+A design tool's auto layout resolves "fill" against the siblings; these toolkits do not always. Translate each child's sizing on purpose, never by the word "fill". Most overflow bugs in a UI built from a prototype come from this table.
+
+| Prototype sizing | Freya | egui | gpui |
+| --- | --- | --- | --- |
+| Hug contents | `Size::auto()` (the default) | the widget's own size | the default |
+| Fixed | `Size::px(n)` | `ui.add_sized([w, h], ..)`, `ui.set_width(..)` | `.w(px(n))`, `.h(px(n))` |
+| Fill, alone on that axis | `Size::fill()` | `ui.available_width()` | `.w_full()` |
+| Fill, sharing the axis with siblings | parent `.content(Content::flex())`, child `Size::flex(1.)` | `egui_extras::StripBuilder` with `Size::remainder()` beside `Size::exact(..)` | `.flex_1().min_w_0()` on the growing child |
+| Equal columns or rows | parent `.content(Content::fit())`, children `Size::fill_minimum()` | `ui.columns(n, ..)` | `.flex_1()` on each |
+| Clip to bounds | `.overflow(Overflow::Clip)` | `ScrollArea`, `ui.set_clip_rect(..)` | `.overflow_hidden()` |
+| Text that must not push siblings | flex child plus `.max_lines(1).text_overflow(TextOverflow::Ellipsis)` | `Label::truncate()` inside a bounded `ui` | `.min_w_0().truncate()` |
+
+Freya rules (Torin layout, verified against the source):
+
+- `Size::fill()` is the space still free in the parent when that child is measured. A `fill` child followed by a sibling (a search field then a button, a list then a footer, a content pane then a status bar) takes everything and pushes the sibling outside the parent. Order matters.
+- `Size::flex(n)` is distributed only when the direct parent has `.content(Content::flex())`. Without it the factor is not shared among siblings and the row or column overflows. Every `Size::flex` child is a finding unless its parent sets `Content::flex()`.
+- The flex parent itself needs a size on that axis (`Size::fill()`, `Size::px`, or `Size::flex` from its own flex parent): the chain up to the window is what creates the space to distribute.
+- `Size::percent(n)` is a share of the parent's whole size, not of what is left: two `percent(50.)` children plus `.spacing(8.)` or padding overflow by those 8 pixels. Use flex.
+- `Size::fill_minimum()` only means "as large as the biggest sibling" under a `Content::fit()` parent.
+- `Overflow::None` is the default: children paint outside their parent instead of clipping, so an overflow shows over the neighbours instead of hiding. Containers that hold text, lists or buttons set `.overflow(Overflow::Clip)` or live in a `ScrollView`.
+- A scrollable list between a header and a footer is a `ScrollView` or `VirtualScrollView` with `Size::flex(1.)` in a `Content::flex()` column, never `Size::fill()` above the footer.
+
+```rust
+// Row: a name that grows and truncates, an action that always stays inside.
+rect()
+    .horizontal()
+    .width(Size::fill())
+    .content(Content::flex())
+    .cross_align(Alignment::center())
+    .spacing(8.)
+    .child(
+        rect().width(Size::flex(1.)).child(
+            label()
+                .text(name)
+                .max_lines(1)
+                .text_overflow(TextOverflow::Ellipsis),
+        ),
+    )
+    .child(Button::new().child("Open"))
+```
+
+Review check: every `Size::flex(` has a `Content::flex()` parent; no `Size::fill()` child on an axis where a later sibling exists; no `Size::percent` children that sum to 100 with spacing or padding; then render at the minimum window size with the `break-ui` worst-case strings and confirm nothing paints outside its parent.
 
 ### Typography
 

@@ -21,7 +21,7 @@ Source catalogue: https://lawsofux.com/ by Jon Yablonski. Each entry is a short 
 | 15 | Law of Similarity | Alike things read as related, even when apart | Same look for same function; static text must not look clickable | https://lawsofux.com/law-of-similarity/ |
 | 16 | Law of Uniform Connectedness | Visually connected elements read as more related than unconnected ones | Lines, containers and shared color to tie steps, timelines and segmented controls together | https://lawsofux.com/law-of-uniform-connectedness/ |
 | 17 | Mental Model | People act on what they believe a system does | Match labels and behavior to users' vocabulary; displayed value must equal state | https://lawsofux.com/mental-model/ |
-| 18 | Miller's Law | Working memory holds a small number of items (about 7±2, in practice closer to 4) | Chunk content; do not make people remember across screens; it is not a menu length rule | https://lawsofux.com/millers-law/ |
+| 18 | Miller's Law | Working memory holds a small number of items (about 7+/-2, in practice closer to 4) | Chunk content; do not make people remember across screens; it is not a menu length rule | https://lawsofux.com/millers-law/ |
 | 19 | Occam's Razor | Among equal solutions, the one with the fewest parts wins | Remove elements until removing more hurts the task | https://lawsofux.com/occams-razor/ |
 | 20 | Paradox of the Active User | People start using software immediately and skip manuals | Value before tutorials, help in context, skippable onboarding, guided empty states | https://lawsofux.com/paradox-of-the-active-user/ |
 | 21 | Pareto Principle | A small share of features carries most of the use | Surface the vital few, put the rest on demand | https://lawsofux.com/pareto-principle/ |

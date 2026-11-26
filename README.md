@@ -39,7 +39,7 @@ Only Claude Code runs the `UserPromptSubmit` hook. On every other host, paste `t
 | `definitive-ux` | Orchestrator: intent, stack, form factor, register, playbooks, one report | original |
 | `stack-map` | Detects the framework and loads one verified API map (Freya, egui, gpui, Slint, Iced, Dioxus, Leptos, ratatui, web, SwiftUI, Compose, Flutter, React Native) | original |
 | `laws-of-ux` | The 30 Laws of UX as decisions: quick answers, audit and build rules, thresholds, ethics | lawsofux.com (Jon Yablonski) |
-| `design-review` | Prioritized craft critique with computed contrast, visual passes and a 0–4 score | Superfuture design-review, taste-skill critique, impeccable audit |
+| `design-review` | Prioritized craft critique with computed contrast, visual passes and a 0-4 score | Superfuture design-review, taste-skill critique, impeccable audit |
 | `better-interface` | Five-domain system review with Block / Approve verdict | Jakub Krehel |
 | `design-source` | DESIGN.md and three-layer tokens derived into every target theme | ui-ux-pro-max tokens, Anti-Slop and impeccable DESIGN.md |
 | `art-direction` | Decided, non-generic direction for persuade surfaces, look-and-fix passes | taste-skill, impeccable brand register |
@@ -51,7 +51,7 @@ Only Claude Code runs the `UserPromptSubmit` hook. On every other host, paste `t
 | `map-user-flows` | Screens to user stories, Mermaid flows, action items | Amy H. |
 | `break-ui` | Realistic worst-case data behind a toggle | Emil Kowalski |
 
-Shared references in `skills/definitive-ux/references/`: `playbooks.md` (24 use cases), `platforms/` (desktop, mobile, tv, watch, embedded, web, tui), `motion-standards.md`, `slop-tells.md`.
+Shared references in `skills/definitive-ux/references/`: `playbooks.md` (25 use cases), `platforms/` (desktop, mobile, tv, watch, embedded, web, tui), `motion-standards.md`, `slop-tells.md` (including the character tells), `coverage.md` (variants, states, layers and entry paths every build and prototype draws).
 
 Invoke the orchestrator with `/definitive-ux:definitive-ux`, or any specialist directly, for example `/definitive-ux:design-review`.
 ## How routing works

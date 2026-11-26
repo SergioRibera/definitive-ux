@@ -27,9 +27,9 @@ Two failure modes, the first worse:
    - Dates: now, 1 minute ago, 11 months ago (the "1 year" rounding), a year 2099, timezone edges, 24-hour vs 12-hour.
    - Lists: empty, exactly one, two, 10,000 (virtualization), all items identical, items of wildly different heights.
    - Optional fields: every combination of missing.
-   - Images: missing, slow, 1×1, 4000×100 panorama, transparent, portrait in a landscape slot.
+   - Images: missing, slow, 1x1, 4000x100 panorama, transparent, portrait in a landscape slot.
    - Async: pending for 5 seconds, failed, succeeded with partial data, succeeded then revoked.
-   - Window: minimum size, 200% text scale, a narrow dock beside a pane.
+   - Window: minimum size, 200% text scale, a narrow dock beside a pane. At each, every child stays inside its parent; anything painting outside is Blocking when it covers or displaces an action (the stack map's layout containment rows name the usual cause).
 3. **Render both datasets behind a toggle.** Freya: a `use_state` bool and two fixture constants, or a `freya-testing` test that renders both and snapshots each. egui: a `ui.checkbox` in a debug panel switching the fixture, or `egui_kittest` snapshots. gpui: a test with `TestAppContext` or a dev flag. Slint: a second preview with `--style` and a data model fixture. Web: a `?worst=1` query or a Storybook story. Keep the toggle out of production builds.
 4. **Report** what broke, by field, with a screenshot or snapshot path when available.
 
